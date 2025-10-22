@@ -4,11 +4,28 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Список, который оптимизирует внутреннее представление данных в зависимости от их количества.
+ *
+ * @param <E> тип элементов в этом списке
+ */
 public class OptimalList<E> {
 
+    /**
+     * Текущее количество элементов в списке.
+     */
     private int size;
+
+    /**
+     * Хранилище данных. Тип меняется: null, E, Object[] или List<E>.
+     */
     private Object data;
 
+    /**
+     * Добавляет указанный элемент в конец списка.
+     *
+     * @param element элемент для добавления
+     */
     public void addLast(E element) {
         if (size == 0) {
             data = element;
@@ -31,6 +48,11 @@ public class OptimalList<E> {
         size++;
     }
 
+    /**
+     * Удаляет последний элемент из списка.
+     *
+     * @throws IllegalStateException если список пуст
+     */
     public void removeLast() {
         if (size == 0) {
             throw new IllegalStateException("Список пуст");
@@ -57,6 +79,13 @@ public class OptimalList<E> {
         }
     }
 
+    /**
+     * Возвращает элемент в указанной позиции в этом списке.
+     *
+     * @param index индекс элемента для возврата
+     * @return элемент в указанной позиции
+     * @throws IndexOutOfBoundsException если индекс выходит за пределы (index < 0 || index >= size())
+     */
     public E get(int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Индекс: " + index + ", Размер: " + size);
@@ -71,6 +100,13 @@ public class OptimalList<E> {
         }
     }
 
+    /**
+     * Заменяет элемент в указанной позиции в этом списке указанным элементом.
+     *
+     * @param index   индекс элемента для замены
+     * @param element элемент, который будет сохранен в указанной позиции
+     * @throws IndexOutOfBoundsException если индекс выходит за пределы (index < 0 || index >= size())
+     */
     public void set(int index, E element) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Индекс: " + index + ", Размер: " + size);
@@ -85,10 +121,20 @@ public class OptimalList<E> {
         }
     }
 
+    /**
+     * Возвращает количество элементов в этом списке.
+     *
+     * @return количество элементов в этом списке
+     */
     public int size() {
         return size;
     }
 
+    /**
+     * Возвращает строковое представление этого списка.
+     *
+     * @return строковое представление списка
+     */
     @Override
     public String toString() {
         if (size == 0) {
